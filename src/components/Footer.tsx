@@ -10,7 +10,9 @@ export default function Footer() {
   const copy = t();
   const lang = currentLang();
 
-  const serviceLinks = copy.services.items.slice(0, 5).map((s) => s.title);
+  // The real services only — the last card is the "not sure what you need"
+  // prompt, which does not belong in a list of services.
+  const serviceLinks = copy.services.items.slice(0, -1).map((s) => s.title);
 
   const areaLinks = [
     'macquarie-park', 'north-ryde', 'chatswood', 'lane-cove', 'hunters-hill', 'epping',
