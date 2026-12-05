@@ -205,3 +205,12 @@ a.area__crumb:hover { color: var(--color-white); }
   .area__regions { grid-template-columns: 1fr; }
   .area__ask-btns .btn { width: 100%; }
 }
+
+/* Chinese wraps between any two characters by default, which can leave a
+   single character stranded on its own line ("…油漆" / "工"). keep-all holds
+   each run of Chinese together, so the heading breaks at the space before it
+   instead. Scoped to this heading, which is short enough that it cannot
+   overflow; applied site-wide it would push long sentences off the screen. */
+:lang(zh) .area__title {
+  word-break: keep-all;
+}

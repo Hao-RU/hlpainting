@@ -6,46 +6,43 @@ import commercialIntImg from '../assets/Commercialinterior1.JPEG';
 import roofImg from '../assets/roofpainting.png';
 import PaintChip from './PaintChip';
 import { WALLS } from '../paintColours';
+import { t } from '../lib/i18n';
 
-const projects = [
-  { label: 'Residential Exterior', image: exteriorImg },
-  { label: 'Residential Interior', image: interiorImg },
-  { label: 'Commercial Exterior', image: commercialExtImg },
-  { label: 'Commercial Interior', image: commercialIntImg },
-  { label: 'Roof Painting', image: roofImg },
-];
+// Same order as the labels in content/en.ts and content/zh.ts.
+const IMAGES = [exteriorImg, interiorImg, commercialExtImg, commercialIntImg, roofImg];
 
 export default function Gallery() {
+  const copy = t().gallery;
   return (
     <section id="gallery" className="gallery" data-wall style={{ background: WALLS.gallery.hex }}>
       <PaintChip {...WALLS.gallery} />
       <div className="container">
         <div className="gallery__header">
           <div>
-            <span className="section-label">Our Work</span>
-            <h2 className="section-title">Recent Projects</h2>
-            <p className="section-subtitle">
-              Every project reflects our commitment to quality, precision, and lasting beauty.
-            </p>
+            <span className="section-label">{copy.label}</span>
+            <h2 className="section-title">{copy.title}</h2>
+            <p className="section-subtitle">{copy.subtitle}</p>
           </div>
         </div>
 
         <div className="gallery__grid">
-          {projects.map((p, i) => (
+          {copy.projects.map((label, i) => (
             <div
-              key={i}
+              key={label}
               className={`gallery__item ${i === 0 ? 'gallery__item--large' : ''}`}
             >
               <div
                 className="gallery__img"
+                role="img"
+                aria-label={label}
                 style={{
-                  backgroundImage: `url(${p.image})`,
+                  backgroundImage: `url(${IMAGES[i]})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 }}
               />
               <div className="gallery__overlay">
-                <span className="gallery__label">{p.label}</span>
+                <span className="gallery__label">{label}</span>
               </div>
             </div>
           ))}

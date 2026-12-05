@@ -22,6 +22,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  /* Keeps the logo and the menu button above the open mobile panel, which
+     covers the full screen including the area behind this bar. */
+  position: relative;
+  z-index: 2;
 }
 
 .navbar__logo {
@@ -103,6 +107,42 @@
   font-size: 0.875rem;
 }
 
+/* Language switch. Deliberately a link, so it reads as "go to the other
+   version of this page" rather than a setting hidden in a menu. */
+.navbar__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-heading);
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.navbar__lang:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.navbar__compact {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* On wide screens the switch sits with the phone number and the quote button,
+   so the copy next to the hamburger is not needed. */
+.navbar__lang--compact {
+  display: none;
+}
+
 .navbar__toggle {
   display: none;
   color: var(--color-heading);
@@ -115,6 +155,37 @@
 @media (max-width: 1024px) {
   .navbar__links { display: none; }
   .navbar__actions { display: none; }
+
+  .navbar__lang--compact {
+    display: inline-flex;
+  }
+
+  /* The bar is logo + language switch + menu button on one line. The logo
+     block is flex-shrink: 0 by default, so before this it pushed the menu
+     button off the right edge of a phone once the language switch was added
+     next to it. Here the logo gives way instead and its text ellipses; the
+     two controls keep their full size, because a menu button you cannot
+     reach is worse than a shortened business name. */
+  .navbar__inner {
+    gap: 0.75rem;
+  }
+
+  .navbar__logo {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .navbar__logo-text {
+    min-width: 0;
+  }
+
+  .navbar__logo-name,
+  .navbar__logo-sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   .navbar__toggle {
     display: flex;
@@ -139,10 +210,36 @@
     bottom: 0;
     background: var(--color-bg);
     padding: 6rem 1.5rem 2rem;
+    /* A long menu on a short phone has to be reachable, and the scroll must
+       not carry on into the page behind once it reaches the end. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-slow);
-    z-index: -1;
+    /* Only these two animate. "all" would also transition z-index and
+       background, which is what made the open/close flicker. */
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    /* Was z-index: -1, to slide the panel out from behind the bar. On iOS
+       that quietly broke: once the page was scrolled, .navbar--scrolled adds
+       backdrop-filter, and WebKit composites a negative-z-index child of a
+       backdrop-filtered element behind the page, so the panel's white
+       background vanished and the menu was unreadable over the page.
+       The panel now sits above the bar's own background, and .navbar__inner
+       is lifted above the panel so the logo and close button stay on top —
+       same appearance, no negative stacking. */
+    z-index: 1;
+  }
+
+  /* With the panel covering the whole screen there is nothing behind the bar
+     left to blur, and leaving the filter on re-introduces the compositing
+     bug above. Scoped to the mobile width so a resize while the menu is open
+     cannot strip the bar's background on desktop. */
+  .navbar--open.navbar--scrolled {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border-bottom-color: transparent;
   }
 
   .navbar__mobile--open {
@@ -204,4 +301,13 @@
 }
 .navbar--top:not(.navbar--open) .navbar__toggle:hover {
   background: rgba(255, 255, 255, 0.08);
+}
+.navbar--top:not(.navbar--open) .navbar__lang {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.navbar--top:not(.navbar--open) .navbar__lang:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-white);
+  color: var(--color-white);
 }
