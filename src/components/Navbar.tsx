@@ -1,12 +1,37 @@
 import { useState, useEffect } from 'react';
-import { Phone, Menu, X } from 'lucide-react';
+import { Phone, Menu, X, Languages } from 'lucide-react';
 import './Navbar.css';
 import logo from '../assets/polaris-google-profile-logo.jpg';
 import { QUOTE_PAGE, goToSection, isHomePage } from '../lib/site';
+import { HREFLANG, LANG_LABEL, LANG_NAME, currentPath, href, localise, otherLang, t } from '../lib/i18n';
+
+/**
+ * The language switch. A plain link to the same page in the other language,
+ * not a button that swaps text in place: Google follows links, so this is what
+ * lets the Chinese pages be discovered and indexed at all.
+ */
+function LangToggle({ className = '' }: { className?: string }) {
+  const other = otherLang();
+  const copy = t().nav;
+  return (
+    <a
+      className={`navbar__lang ${className}`}
+      href={localise(currentPath(), other)}
+      hrefLang={HREFLANG[other]}
+      lang={HREFLANG[other]}
+      title={LANG_NAME[other]}
+      aria-label={copy.switchLanguage}
+    >
+      <Languages size={15} aria-hidden="true" />
+      <span>{LANG_LABEL[other]}</span>
+    </a>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const copy = t();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -20,26 +45,26 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const links = [
-    { label: 'Services', href: '#services' },
-    { label: 'Process', href: '#process' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'Testimonials', href: '#testimonials' },
-    { label: 'FAQ', href: '#faq' },
+    { label: copy.nav.services, href: '#services' },
+    { label: copy.nav.process, href: '#process' },
+    { label: copy.nav.gallery, href: '#gallery' },
+    { label: copy.nav.testimonials, href: '#testimonials' },
+    { label: copy.nav.faq, href: '#faq' },
   ];
 
-  const handleNav = (href: string) => {
+  const handleNav = (hash: string) => {
     setMobileOpen(false);
-    goToSection(href);
+    goToSection(hash);
   };
 
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : 'navbar--top'} ${mobileOpen ? 'navbar--open' : ''}`}>
       <div className="navbar__inner container">
-        <a href="/" className="navbar__logo" onClick={(e) => { if (isHomePage()) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>
-          <img src={logo} alt="Polaris Painting & Decorating" className="navbar__logo-img" />
+        <a href={href('/')} className="navbar__logo" onClick={(e) => { if (isHomePage()) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>
+          <img src={logo} alt="Polaris Painting &amp; Decorating" className="navbar__logo-img" />
           <div className="navbar__logo-text">
-            <span className="navbar__logo-name">Polaris Painting & Decorating</span>
-            <span className="navbar__logo-sub">Residential & Commercial Painting Specialist</span>
+            <span className="navbar__logo-name">Polaris Painting &amp; Decorating</span>
+            <span className="navbar__logo-sub">{copy.footer.tagline}</span>
           </div>
         </a>
 
@@ -52,22 +77,27 @@ export default function Navbar() {
         </ul>
 
         <div className="navbar__actions">
+          <LangToggle />
           <a href="tel:0403764216" className="navbar__phone">
             <Phone size={16} />
             <span>0403 764 216</span>
           </a>
-          <a href={QUOTE_PAGE} className="btn btn-primary navbar__cta">
-            Get Free Quote
+          <a href={href(QUOTE_PAGE)} className="btn btn-primary navbar__cta">
+            {copy.nav.quoteCta}
           </a>
         </div>
 
-        <button
-          className="navbar__toggle"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="navbar__compact">
+          <LangToggle className="navbar__lang--compact" />
+          <button
+            className="navbar__toggle"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={copy.nav.toggleMenu}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       <div className={`navbar__mobile ${mobileOpen ? 'navbar__mobile--open' : ''}`}>
@@ -83,8 +113,8 @@ export default function Navbar() {
             <Phone size={18} />
             <span>0403 764 216</span>
           </a>
-          <a href={QUOTE_PAGE} className="btn btn-primary" style={{ width: '100%' }}>
-            Get Free Quote
+          <a href={href(QUOTE_PAGE)} className="btn btn-primary" style={{ width: '100%' }}>
+            {copy.nav.quoteCta}
           </a>
         </div>
       </div>

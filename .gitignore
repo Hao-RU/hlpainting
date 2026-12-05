@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Local build settings. VITE_ values end up in the public bundle, so they are
+# not secrets, but keeping the files out of git stops a real key being added
+# to one of them later and committed by accident.
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -1,0 +1,37 @@
+{
+  "_comment": "Google reviews shown on the site. On Netlify this file is rewritten at build time by scripts/fetch-reviews.mjs when GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID are set; what is committed here is the fallback used otherwise. Review text is reproduced exactly as the customer wrote it — never edit, shorten or translate it.",
+  "source": "manual",
+  "placeId": null,
+  "fetchedAt": null,
+  "rating": null,
+  "ratingCount": null,
+  "reviews": [
+    {
+      "author": "Christopher Allen",
+      "rating": 5,
+      "text": "Needed my Office touched up. Had Hao and his team come in. When it was done, it looked Fantastic. Looks fresh and clean.",
+      "languageCode": "en",
+      "publishedAt": null,
+      "profileUrl": null,
+      "photoUrl": null
+    },
+    {
+      "author": "Kelvin Dong",
+      "rating": 5,
+      "text": "The office was being renovated and we had Hao come out to paint the new walls and the ceiling, he also helped patch and fix up all the old walls. Overall excellent communication, professional service and a great job from start to finish. Quick, no drama, clean, efficient would highly recommend Hao and his team.",
+      "languageCode": "en",
+      "publishedAt": null,
+      "profileUrl": null,
+      "photoUrl": null
+    },
+    {
+      "author": "Daniel Potocki",
+      "rating": 5,
+      "text": "Good Quality Work, very professional and punctual would recommend 🙏🏻",
+      "languageCode": "en",
+      "publishedAt": null,
+      "profileUrl": null,
+      "photoUrl": null
+    }
+  ]
+}

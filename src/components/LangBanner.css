@@ -1,0 +1,95 @@
+/* The one-time "this site is also in your language" bar. Sits at the bottom so
+   it never covers the navbar or the first thing a visitor came to read. */
+
+.langbanner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  animation: langbanner-in 0.3s ease-out both;
+}
+
+@keyframes langbanner-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .langbanner {
+    animation: none;
+  }
+}
+
+.langbanner > svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.langbanner__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.langbanner__action {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.langbanner__action:hover {
+  background: var(--color-accent);
+}
+
+.langbanner__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.langbanner__close:hover {
+  background: var(--color-bg-warm);
+  color: var(--color-text);
+}
+
+@media (max-width: 520px) {
+  .langbanner {
+    gap: 8px;
+    padding: 9px 10px 9px 13px;
+    font-size: 0.84rem;
+  }
+
+  .langbanner__action {
+    padding: 6px 11px;
+  }
+}

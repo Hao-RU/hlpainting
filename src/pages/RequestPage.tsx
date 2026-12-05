@@ -1,21 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle, Send, Phone, Clock, ShieldCheck, Palette } from 'lucide-react';
 import { THANKS_PAGE, isThanksPage, sendRequest, tidyOldPath, track } from '../lib/site';
+import { href, t } from '../lib/i18n';
 import '../components/QuoteForm.css';
 import './RequestPage.css';
-
-const SERVICES = [
-  'Residential Painting',
-  'Commercial Painting',
-  'Strata Unit Painting',
-  'Roof Painting',
-  'Garage Painting',
-  'Not sure yet',
-];
-
-const PROPERTY = ['House', 'Townhouse', 'Apartment or unit', 'Commercial', 'Strata building'];
-
-const TIMING = ['As soon as possible', 'Within a month', 'In 1 to 3 months', 'Just getting prices'];
 
 const EMPTY = {
   name: '',
@@ -28,12 +16,15 @@ const EMPTY = {
   message: '',
 };
 
+const POINT_ICONS = [ShieldCheck, Palette, Clock];
+
 export default function RequestPage() {
   const [data, setData] = useState(EMPTY);
   const [bot, setBot] = useState('');
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(isThanksPage);
   const [error, setError] = useState('');
+  const copy = t().request;
 
   useEffect(() => {
     tidyOldPath();
@@ -43,10 +34,10 @@ export default function RequestPage() {
   }, []);
 
   useEffect(() => {
-    document.title = done
-      ? 'Thank You | Polaris Painting & Decorating Sydney'
-      : 'Get a Free Painting Quote | Polaris Painting & Decorating Sydney';
-  }, [done]);
+    // The prerendered page already carries the right title; this keeps it
+    // correct after the form is sent and the address becomes /thank-you.
+    document.title = done ? copy.thanksTitle : copy.metaTitle;
+  }, [done, copy]);
 
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setData(d => ({ ...d, [e.target.name]: e.target.value }));
@@ -70,25 +61,25 @@ export default function RequestPage() {
       await sendRequest(fields, bot);
       track('quote_request', { service: data.service });
       // A real address for the thank-you, so Google Ads can count it
-      window.history.pushState(null, '', THANKS_PAGE);
+      window.history.pushState(null, '', href(THANKS_PAGE));
       setDone(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {
-      setError('Something went wrong sending that. Please try again, or call 0403 764 216.');
+      setError(copy.error);
     } finally {
       setSending(false);
     }
   };
 
+  const firstName = data.name.trim().split(/\s+/)[0];
+
   return (
     <main className="request">
       <header className="request__head">
         <div className="container">
-          <span className="section-label">Free, no obligation</span>
-          <h1 className="request__title">Request a free quote</h1>
-          <p className="request__lead">
-            Tell us a little about the job and we will come back to you within one business day to arrange a time to look and give you a written, itemised quote.
-          </p>
+          <span className="section-label">{copy.label}</span>
+          <h1 className="request__title">{copy.title}</h1>
+          <p className="request__lead">{copy.lead}</p>
         </div>
       </header>
 
@@ -97,96 +88,97 @@ export default function RequestPage() {
           {done ? (
             <div className="quote__success request__success">
               <CheckCircle size={48} />
-              <h2>Thank you{data.name ? `, ${data.name.split(' ')[0]}` : ''}!</h2>
-              <p>We've got your request and will be in touch within one business day to arrange a time to have a look.</p>
-              <a href="/" className="btn btn-primary">Back to the home page</a>
+              <h2>{firstName ? copy.successTitleNamed(firstName) : copy.successTitle}</h2>
+              <p>{copy.successBody}</p>
+              <a href={href('/')} className="btn btn-primary">{copy.successBack}</a>
             </div>
           ) : (
             <form className="quote__form" name="quote" onSubmit={submit}>
               <p hidden>
                 <label>
-                  Don't fill this out: <input name="bot-field" value={bot} onChange={e => setBot(e.target.value)} />
+                  {copy.botLabel} <input name="bot-field" value={bot} onChange={e => setBot(e.target.value)} />
                 </label>
               </p>
 
               <div className="quote__row">
                 <div className="quote__field">
-                  <label htmlFor="rq-name">Your name</label>
-                  <input id="rq-name" name="name" autoComplete="name" placeholder="Jane Smith" value={data.name} onChange={set} required />
+                  <label htmlFor="rq-name">{copy.fields.name}</label>
+                  <input id="rq-name" name="name" autoComplete="name" placeholder={copy.fields.namePlaceholder} value={data.name} onChange={set} required />
                 </div>
                 <div className="quote__field">
-                  <label htmlFor="rq-phone">Phone</label>
-                  <input id="rq-phone" name="phone" type="tel" autoComplete="tel" placeholder="0400 000 000" value={data.phone} onChange={set} required />
+                  <label htmlFor="rq-phone">{copy.fields.phone}</label>
+                  <input id="rq-phone" name="phone" type="tel" autoComplete="tel" placeholder={copy.fields.phonePlaceholder} value={data.phone} onChange={set} required />
                 </div>
               </div>
 
               <div className="quote__row">
                 <div className="quote__field">
-                  <label htmlFor="rq-email">Email</label>
-                  <input id="rq-email" name="email" type="email" autoComplete="email" placeholder="jane@example.com" value={data.email} onChange={set} required />
+                  <label htmlFor="rq-email">{copy.fields.email}</label>
+                  <input id="rq-email" name="email" type="email" autoComplete="email" placeholder={copy.fields.emailPlaceholder} value={data.email} onChange={set} required />
                 </div>
                 <div className="quote__field">
-                  <label htmlFor="rq-suburb">Suburb</label>
-                  <input id="rq-suburb" name="suburb" autoComplete="address-level2" placeholder="Macquarie Park" value={data.suburb} onChange={set} required />
+                  <label htmlFor="rq-suburb">{copy.fields.suburb}</label>
+                  <input id="rq-suburb" name="suburb" autoComplete="address-level2" placeholder={copy.fields.suburbPlaceholder} value={data.suburb} onChange={set} required />
                 </div>
               </div>
               <div className="quote__row">
                 <div className="quote__field">
-                  <label htmlFor="rq-service">What needs painting?</label>
+                  <label htmlFor="rq-service">{copy.fields.service}</label>
                   <select id="rq-service" name="service" value={data.service} onChange={set} required>
-                    <option value="" disabled>Choose one...</option>
-                    {SERVICES.map(s => <option key={s} value={s}>{s}</option>)}
+                    <option value="" disabled>{copy.fields.choose}</option>
+                    {copy.services.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
                 <div className="quote__field">
-                  <label htmlFor="rq-property">Property</label>
+                  <label htmlFor="rq-property">{copy.fields.property}</label>
                   <select id="rq-property" name="property" value={data.property} onChange={set}>
-                    <option value="">Choose one...</option>
-                    {PROPERTY.map(s => <option key={s} value={s}>{s}</option>)}
+                    <option value="">{copy.fields.choose}</option>
+                    {copy.property.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
               </div>
               <div className="quote__field">
-                <span className="request__label" id="rq-timing-l">When are you hoping to start?</span>
+                <span className="request__label" id="rq-timing-l">{copy.fields.timing}</span>
                 <div className="request__chips" role="radiogroup" aria-labelledby="rq-timing-l">
-                  {TIMING.map(t => (
-                    <label key={t} className={`request__chip ${data.timing === t ? 'is-on' : ''}`}>
-                      <input type="radio" name="timing" value={t} checked={data.timing === t} onChange={set} />
-                      {t}
+                  {copy.timing.map(opt => (
+                    <label key={opt} className={`request__chip ${data.timing === opt ? 'is-on' : ''}`}>
+                      <input type="radio" name="timing" value={opt} checked={data.timing === opt} onChange={set} />
+                      {opt}
                     </label>
                   ))}
                 </div>
               </div>
               <div className="quote__field">
-                <label htmlFor="rq-message">About the job</label>
-                <textarea id="rq-message" name="message" rows={5} placeholder="Rooms or areas, inside or out, ceilings, doors and trims, any repairs, colours you have in mind..." value={data.message} onChange={set} required />
+                <label htmlFor="rq-message">{copy.fields.message}</label>
+                <textarea id="rq-message" name="message" rows={5} placeholder={copy.fields.messagePlaceholder} value={data.message} onChange={set} required />
               </div>
               {error && <p className="quote__error">{error}</p>}
               <button type="submit" className="btn btn-primary quote__submit" disabled={sending}>
-                {sending ? 'Sending...' : 'Request my free quote'}
+                {sending ? copy.submitting : copy.submit}
                 {!sending && <Send size={16} />}
               </button>
-              <p className="request__fine">We only use your details to get back to you about your job.</p>
+              <p className="request__fine">{copy.fine}</p>
             </form>
           )}
         </div>
 
         <aside className="request__side">
           <div className="request__card">
-            <h2>What happens next</h2>
+            <h2>{copy.nextHeading}</h2>
             <ol className="request__steps">
-              <li><b>We get in touch</b> within one business day.</li>
-              <li><b>We come and look</b> at a time that suits you, and talk colours if you like.</li>
-              <li><b>You get a written quote</b> with every area and the preparation spelt out. No surprises.</li>
+              {copy.next.map((rest, i) => (
+                <li key={i}><b>{copy.nextBold[i]}</b>{rest}</li>
+              ))}
             </ol>
           </div>
           <ul className="request__points">
-            <li><ShieldCheck size={18} /> 5-year workmanship warranty</li>
-            <li><Palette size={18} /> Free colour consultation</li>
-            <li><Clock size={18} /> On time, every time</li>
+            {copy.points.map((p, i) => {
+              const Icon = POINT_ICONS[i] ?? ShieldCheck;
+              return <li key={p}><Icon size={18} /> {p}</li>;
+            })}
           </ul>
           <div className="request__call">
-            <p>Rather talk now?</p>
+            <p>{copy.callHeading}</p>
             <a href="tel:0403764216"><Phone size={18} /> 0403 764 216</a>
           </div>
         </aside>

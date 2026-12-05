@@ -1,3 +1,7 @@
+import { SUBURBS_ZH } from '../content/suburbs.zh';
+import { copyFor, LANGS, localise, type Lang } from './i18n';
+import { QUOTE_PAGE } from './site';
+
 // The suburbs Polaris works in, close to its Macquarie Park base, each with
 // its own page at /painters/<slug>. Every page says something true and local
 // about the homes there and what that means for painting them, so it is
@@ -214,6 +218,7 @@ export const SUBURBS: Suburb[] = [
 
 export const AREAS_PAGE = '/painters';
 
+/** The English path. Wrap it in href() to keep the reader's language. */
 export const suburbPath = (s: Suburb) => `${AREAS_PAGE}/${s.slug}`;
 
 export function suburbBySlug(slug: string): Suburb | undefined {
@@ -221,6 +226,43 @@ export function suburbBySlug(slug: string): Suburb | undefined {
 }
 
 export const REGIONS: Suburb['region'][] = ['Ryde', 'Lower North Shore', 'Upper North Shore', 'Hills and Epping'];
+
+/** One suburb's words in the language being read. */
+export interface LocalisedSuburb {
+  slug: string;
+  region: Suburb['region'];
+  /** the name as the reader's language writes it */
+  name: string;
+  /** always the English name, for titles that carry both */
+  englishName: string;
+  /** the community's number nickname where it has one: 745, 145 */
+  alias?: string;
+  summary: string;
+  homes: string;
+  approach: string;
+  focus: string[];
+  nearby: string[];
+}
+
+export function suburbIn(s: Suburb, lang: Lang): LocalisedSuburb {
+  const zh = SUBURBS_ZH[s.slug];
+  if (lang === 'zh' && zh) {
+    return {
+      ...s,
+      // Suburb names stay in English on the Chinese pages too: that is what
+      // people here say, search and give an agent. The only Chinese-side
+      // addition is the community's number nickname, below.
+      name: s.name,
+      englishName: s.name,
+      alias: zh.alias,
+      summary: zh.summary,
+      homes: zh.homes,
+      approach: zh.approach,
+      focus: zh.focus,
+    };
+  }
+  return { ...s, englishName: s.name };
+}
 
 /** The page a path names: the areas list, one suburb, or neither. */
 export function areaPageFor(path: string): { kind: 'areas' } | { kind: 'suburb'; suburb: Suburb } | null {
@@ -231,24 +273,41 @@ export function areaPageFor(path: string): { kind: 'areas' } | { kind: 'suburb';
 }
 
 export interface PageMeta {
+  /** the address this page is written to, language prefix and all */
   path: string;
+  /** the same page without the prefix, so the two languages can be paired */
+  basePath: string;
+  lang: Lang;
   title: string;
   description: string;
+  /** Short name for breadcrumbs — the page, not the whole <title>. */
+  name: string;
 }
 
-/** Title and description for each prerendered page. */
+/**
+ * Every page the build writes to HTML, in both languages. Each one gets its
+ * own title and description in its own language, and prerender.mjs pairs the
+ * two by basePath to write the hreflang tags.
+ */
 export function prerenderPages(): PageMeta[] {
-  return [
-    {
-      path: AREAS_PAGE,
-      title: 'Painters near Macquarie Park | Ryde, North Shore & Epping | Polaris Painting',
-      description:
-        'House and apartment painting across Ryde, the North Shore and Epping, from a Macquarie Park painter. Free written quotes and a 5-year workmanship warranty.',
-    },
-    ...SUBURBS.map((s) => ({
-      path: suburbPath(s),
-      title: `Painters ${s.name} | House & Apartment Painting | Polaris Painting`,
-      description: `${s.summary} Free written quotes, 5-year workmanship warranty.`,
-    })),
-  ];
+  const pages: PageMeta[] = [];
+  for (const lang of LANGS) {
+    const c = copyFor(lang);
+    const at = (basePath: string, title: string, description: string, name: string) =>
+      pages.push({ path: localise(basePath, lang), basePath, lang, title, description, name });
+
+    at('/', c.meta.homeTitle, c.meta.homeDescription, c.footer.tagline);
+    at(QUOTE_PAGE, c.meta.quoteTitle, c.meta.quoteDescription, c.request.title);
+    at(AREAS_PAGE, c.meta.areasTitle, c.meta.areasDescription, c.area.listTitle);
+    for (const s of SUBURBS) {
+      const l = suburbIn(s, lang);
+      at(
+        suburbPath(s),
+        c.meta.suburbTitle(l.name, l.englishName, l.alias),
+        c.meta.suburbDescription(l.summary),
+        c.area.suburbTitle(l.name, l.englishName, l.alias),
+      );
+    }
+  }
+  return pages;
 }

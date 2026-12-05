@@ -10,17 +10,22 @@ import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import RequestPage from './pages/RequestPage';
 import { AreasPage, SuburbPage } from './pages/AreaPages';
-import { currentPath, isRequestPage } from './lib/site';
+import LangBanner from './components/LangBanner';
+import { isRequestPage } from './lib/site';
+import { currentBasePath } from './lib/i18n';
 import { areaPageFor } from './lib/suburbs';
 
 export default function App() {
-  const area = areaPageFor(currentPath());
+  // The language prefix is taken off first, so /painters/chatswood and
+  // /zh/painters/chatswood both land on the same page in their own language.
+  const area = areaPageFor(currentBasePath());
   if (area) {
     return (
       <>
         <Navbar />
         {area.kind === 'areas' ? <AreasPage /> : <SuburbPage suburb={area.suburb} />}
         <Footer />
+        <LangBanner />
       </>
     );
   }
@@ -30,6 +35,7 @@ export default function App() {
         <Navbar />
         <RequestPage />
         <Footer />
+        <LangBanner />
       </>
     );
   }
@@ -45,6 +51,7 @@ export default function App() {
       <QuoteCta />
       <FAQ />
       <Footer />
+      <LangBanner />
     </>
   );
 }

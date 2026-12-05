@@ -1,24 +1,24 @@
 import { Phone, Mail, Clock, MapPin } from 'lucide-react';
 import './Footer.css';
-import { goToSection } from '../lib/site';
-import { AREAS_PAGE, suburbBySlug, suburbPath } from '../lib/suburbs';
+import { QUOTE_PAGE, goToSection } from '../lib/site';
+import { AREAS_PAGE, suburbBySlug, suburbIn, suburbPath } from '../lib/suburbs';
+import { currentLang, href, t } from '../lib/i18n';
 import logo from '../assets/polaris-google-profile-logo.jpg';
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const copy = t();
+  const lang = currentLang();
 
-  const serviceLinks = [
-    'Residential Painting',
-    'Commercial Painting',
-    'Strata Unit Painting',
-    'Roof Painting',
-    'Garage Painting',
-  ];
+  const serviceLinks = copy.services.items.slice(0, 5).map((s) => s.title);
 
   const areaLinks = [
     'macquarie-park', 'north-ryde', 'chatswood', 'lane-cove', 'hunters-hill', 'epping',
     'lindfield', 'killara', 'pymble', 'st-ives', 'wahroonga',
-  ].map(suburbBySlug).filter(s => s !== undefined);
+  ]
+    .map(suburbBySlug)
+    .filter((s) => s !== undefined)
+    .map((s) => ({ path: suburbPath(s), ...suburbIn(s, lang) }));
 
   return (
     <footer className="footer">
@@ -26,16 +26,13 @@ export default function Footer() {
         <div className="footer__grid">
           <div className="footer__brand">
             <div className="footer__logo">
-              <img src={logo} alt="Polaris Painting & Decorating" className="footer__logo-img" />
+              <img src={logo} alt="Polaris Painting &amp; Decorating" className="footer__logo-img" />
               <div>
-                <span className="footer__logo-name">Polaris Painting & Decorating</span>
-                <span className="footer__logo-sub">Residential & Commercial Painting Specialist</span>
+                <span className="footer__logo-name">Polaris Painting &amp; Decorating</span>
+                <span className="footer__logo-sub">{copy.footer.tagline}</span>
               </div>
             </div>
-            <p className="footer__desc">
-              Sydney's trusted painters delivering premium finishes for homes,
-              businesses, and strata properties since 2015.
-            </p>
+            <p className="footer__desc">{copy.footer.description}</p>
             <div className="footer__contact-list">
               <a href="tel:0403764216" className="footer__contact-item">
                 <Phone size={16} />
@@ -47,17 +44,17 @@ export default function Footer() {
               </a>
               <div className="footer__contact-item">
                 <Clock size={16} />
-                <span>Mon – Fri: 7 AM – 5 PM</span>
+                <span>{copy.footer.hours}</span>
               </div>
               <div className="footer__contact-item">
                 <MapPin size={16} />
-                <span>Macquarie Park, NSW</span>
+                <span>{copy.footer.location}</span>
               </div>
             </div>
           </div>
 
           <div className="footer__links-col">
-            <h4>Services</h4>
+            <h4>{copy.footer.servicesHeading}</h4>
             <ul>
               {serviceLinks.map(s => (
                 <li key={s}>
@@ -68,25 +65,25 @@ export default function Footer() {
           </div>
 
           <div className="footer__links-col">
-            <h4>Service Areas</h4>
+            <h4>{copy.footer.areasHeading}</h4>
             <ul>
               {areaLinks.map(a => (
-                <li key={a.slug}><a href={suburbPath(a)}>{a.name}</a></li>
+                <li key={a.slug}><a href={href(a.path)}>{copy.area.placeLabel(a.name, a.englishName, a.alias)}</a></li>
               ))}
-              <li><a href={AREAS_PAGE}>All areas</a></li>
+              <li><a href={href(AREAS_PAGE)}>{copy.footer.allAreas}</a></li>
             </ul>
           </div>
 
           <div className="footer__links-col">
-            <h4>Quick Links</h4>
+            <h4>{copy.footer.quickLinksHeading}</h4>
             <ul>
               {[
-                { label: 'Services', href: '#services' },
-                { label: 'Our Process', href: '#process' },
-                { label: 'Project Gallery', href: '#gallery' },
-                { label: 'Testimonials', href: '#testimonials' },
-                { label: 'FAQ', href: '#faq' },
-                { label: 'Get Free Quote', href: '/get-a-quote' },
+                { label: copy.footer.quickLinks.services, href: '#services' },
+                { label: copy.footer.quickLinks.process, href: '#process' },
+                { label: copy.footer.quickLinks.gallery, href: '#gallery' },
+                { label: copy.footer.quickLinks.testimonials, href: '#testimonials' },
+                { label: copy.footer.quickLinks.faq, href: '#faq' },
+                { label: copy.footer.quickLinks.quote, href: href(QUOTE_PAGE) },
               ].map(l => (
                 <li key={l.label}>
                   <a href={l.href} onClick={(e) => { if (l.href.startsWith('#')) { e.preventDefault(); goToSection(l.href); } }}>{l.label}</a>
@@ -97,7 +94,8 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p>&copy; {year} Polaris Painting & Decorating. All rights reserved.</p>
+          <p>&copy; {year} Polaris Painting &amp; Decorating. {copy.footer.rights}</p>
+          <p className="footer__since">{copy.footer.abn}</p>
         </div>
       </div>
     </footer>

@@ -1,15 +1,17 @@
 import { ChevronDown } from 'lucide-react';
 import './Splash.css';
+import { QUOTE_PAGE } from '../lib/site';
+import { href, t } from '../lib/i18n';
 
-// Edit this line to change the slogan on the opening screen.
-const SLOGAN = 'Guided by precision.';
+// The slogan lives in content/en.ts and content/zh.ts.
 
 const scrollTo = (selector: string) =>
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
 
 export default function Splash() {
+  const copy = t().splash;
   return (
-    <section className="splash" aria-label="Polaris Painting & Decorating">
+    <section className="splash" aria-label="Polaris Painting &amp; Decorating">
       <div className="splash__inner">
         <svg
           className="splash__mark"
@@ -26,20 +28,20 @@ export default function Splash() {
           <span className="splash__sub">&amp; Decorating</span>
         </h1>
 
-        <p className="splash__slogan">{SLOGAN}</p>
+        <p className="splash__slogan">{copy.slogan}</p>
 
         <a
-          href="/get-a-quote"
+          href={href(QUOTE_PAGE)}
           className="btn btn-primary splash__cta"
         >
-          Get Your Free Quote
+          {copy.cta}
         </a>
       </div>
 
       <a
         href="#intro"
         className="splash__scroll"
-        aria-label="Scroll down"
+        aria-label={copy.scrollDown}
         onClick={(e) => { e.preventDefault(); scrollTo('#intro'); }}
       >
         <ChevronDown size={28} />

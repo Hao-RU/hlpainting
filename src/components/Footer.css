@@ -115,3 +115,10 @@ a.footer__contact-item:hover {
     gap: 2rem;
   }
 }
+
+/* The footer sits on navy, so this follows the muted white above it. */
+.footer__bottom .footer__since {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.32);
+}

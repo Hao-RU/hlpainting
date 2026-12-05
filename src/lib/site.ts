@@ -1,5 +1,12 @@
 // Small site helpers: which page we are on, and getting to a section or the
 // quote page from anywhere on the site.
+//
+// Every route below is written without a language prefix. A page in Chinese
+// lives at the same address under /zh, so the checks here compare the path
+// with its prefix taken off, and links are built with href() so a reader
+// never drops out of the language they are in. See lib/i18n.ts.
+
+import { basePath, currentLang, currentPath, href, localise } from './i18n';
 
 export const QUOTE_PAGE = '/get-a-quote';
 /** Where a sent quote request lands. Google Ads can count a visit here as a
@@ -9,33 +16,27 @@ export const THANKS_PAGE = '/thank-you';
 const OLD_PATHS = ['/quote', '/call-back', '/callback'];
 export const REQUEST_PATHS = [QUOTE_PAGE, THANKS_PAGE, ...OLD_PATHS];
 
-// While the suburb pages are prerendered at build time there is no window,
-// so the build says which page it is drawing.
-let ssrPath: string | null = null;
-export function setSsrPath(path: string): void {
-  ssrPath = path;
-}
-
-export function currentPath(): string {
-  const raw = ssrPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
-  return raw.replace(/\/+$/, '') || '/';
+/** The path with any /zh prefix taken off, which is what the routes compare. */
+function route(): string {
+  return basePath(currentPath());
 }
 
 export function isHomePage(): boolean {
-  return currentPath() === '/';
+  return route() === '/';
 }
 
 export function isRequestPage(): boolean {
-  return REQUEST_PATHS.includes(currentPath());
+  return REQUEST_PATHS.includes(route());
 }
 
 export function isThanksPage(): boolean {
-  return currentPath() === THANKS_PAGE;
+  return route() === THANKS_PAGE;
 }
 
-/** Send an old link (/call-back, /quote) to the quote page's real address. */
+/** Send an old link (/call-back, /quote) to the quote page's real address,
+ *  keeping the language the reader arrived in. */
 export function tidyOldPath(): void {
-  if (OLD_PATHS.includes(currentPath())) window.history.replaceState(null, '', QUOTE_PAGE);
+  if (OLD_PATHS.includes(route())) window.history.replaceState(null, '', href(QUOTE_PAGE));
 }
 
 /** Scroll to a section on the home page, or go home and then to it. */
@@ -44,7 +45,7 @@ export function goToSection(hash: string): void {
   if (el) {
     el.scrollIntoView({ behavior: 'smooth' });
   } else {
-    window.location.href = `/${hash}`;
+    window.location.href = `${localise('/', currentLang())}${hash}`;
   }
 }
 
@@ -57,7 +58,14 @@ export async function sendRequest(fields: Record<string, string>, botField: stri
   const res = await fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ 'form-name': FORM_NAME, 'bot-field': botField, ...fields }).toString(),
+    // "language" tells you which version of the site they filled in, so you
+    // know to ring back in Chinese. It is listed in index.html's hidden form.
+    body: new URLSearchParams({
+      'form-name': FORM_NAME,
+      'bot-field': botField,
+      language: currentLang() === 'zh' ? 'Chinese' : 'English',
+      ...fields,
+    }).toString(),
   });
   if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
 }
@@ -106,7 +114,13 @@ export function startTracking(): void {
 }
 
 export function track(event: 'quote_request' | 'phone_call', params: Record<string, string> = {}): void {
-  window.gtag?.('event', event === 'quote_request' ? 'generate_lead' : 'phone_call_click', { ...params, method: event });
+  // "language" rides along on every event, so Analytics and Ads can tell you
+  // whether the English or the Chinese side of the site is bringing work in.
+  window.gtag?.('event', event === 'quote_request' ? 'generate_lead' : 'phone_call_click', {
+    ...params,
+    method: event,
+    language: currentLang(),
+  });
   const to = SEND_TO[event];
   if (to) window.gtag?.('event', 'conversion', { send_to: to });
 }

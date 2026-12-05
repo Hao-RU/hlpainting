@@ -121,3 +121,42 @@
     min-width: 280px;
   }
 }
+
+/* Google rating summary, the "own words" note, the reviewer photo and the
+   link out to the full profile. Showing the reviewer's name, their photo
+   where Google supplies one, and a way through to the reviews on Google is
+   what Google asks for when their review content is displayed off-platform. */
+.testimonials__rating {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.testimonials__note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.testimonial-card__avatar--photo {
+  padding: 0;
+  object-fit: cover;
+  background: var(--color-bg-warm);
+}
+
+.testimonials__all {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.testimonials__all a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.testimonials__all a:hover {
+  text-decoration: underline;
+}

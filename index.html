@@ -1,18 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/src/assets/polaris-google-profile-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Polaris Painting & Decorating — Residential & commercial painting services in Sydney. Based in Macquarie Park. Free written quotes and a 5-year workmanship warranty." />
-    <title>Polaris Painting & Decorating | Residential & Commercial Painting Specialist Sydney</title>
+    <meta name="theme-color" content="#182B49" />
+    <meta name="description" content="Polaris Painting &amp; Decorating — residential and commercial painting across Sydney, based in Macquarie Park. Free written quotes and a 5-year workmanship warranty." />
+    <title>Polaris Painting &amp; Decorating | Residential &amp; Commercial Painting Specialist Sydney</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Poppins:wght@300;400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
-    <!-- Netlify Forms: static copy of the quote form so Netlify detects it at deploy time -->
+    <!-- Netlify Forms: static copy of the quote form so Netlify detects it at
+         deploy time. Every field the site sends must be listed here, including
+         "language", which says whether the request came from the English or
+         the Chinese side of the site. -->
     <form name="quote" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="text" name="name" />
       <input type="email" name="email" />
@@ -23,6 +27,7 @@
       <input type="text" name="suburb" />
       <input type="text" name="property" />
       <input type="text" name="timing" />
+      <input type="text" name="language" />
       <input type="text" name="bot-field" />
     </form>
     <script type="module" src="/src/main.tsx"></script>

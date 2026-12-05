@@ -1,0 +1,40 @@
+# Netlify response headers. This file is served as-is from dist/.
+#
+# The site had no security headers at all before this. Everything in the first
+# block is safe for a static marketing site and takes effect immediately.
+# The Content-Security-Policy at the bottom is deliberately Report-Only — see
+# the note there before switching it on.
+
+/*
+  # Stop the page being framed by another site (clickjacking, and lookalike
+  # "quote forms" that wrap the real site in someone else's chrome).
+  X-Frame-Options: DENY
+
+  # Don't let a browser second-guess a file's declared type.
+  X-Content-Type-Options: nosniff
+
+  # Send the page address to other sites, but never the query string, and
+  # nothing at all when leaving HTTPS for HTTP.
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Nothing on this site needs these, so refuse them outright.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+  # Force HTTPS for two years, including subdomains. Only safe once every
+  # subdomain you use serves HTTPS — Netlify does. Remove "preload" unless you
+  # actually submit the domain to hstspreload.org, as that is hard to undo.
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+
+  # Report-Only: the browser checks this policy and logs what it WOULD block,
+  # but blocks nothing. It is set this way on purpose. A policy that is too
+  # tight silently kills Google Ads conversion tracking, and you would not
+  # notice until the leads stopped being counted.
+  #
+  # To switch it on: deploy, open the live site in Chrome, submit a test quote
+  # and tap a phone link, then check the console for "Content Security Policy"
+  # reports. If there are none, rename this header to Content-Security-Policy.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Hashed build assets never change contents, so they can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
