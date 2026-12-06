@@ -3,13 +3,16 @@ import exteriorImg from '../assets/exteriorpainting1.JPEG';
 import interiorImg from '../assets/interiorpainting1.png';
 import commercialExtImg from '../assets/Commercialexterior1.JPEG';
 import commercialIntImg from '../assets/Commercialinterior1.JPEG';
-import roofImg from '../assets/roofpainting.png';
 import PaintChip from './PaintChip';
 import { WALLS } from '../paintColours';
 import { t } from '../lib/i18n';
 
 // Same order as the labels in content/en.ts and content/zh.ts.
-const IMAGES = [exteriorImg, interiorImg, commercialExtImg, commercialIntImg, roofImg];
+// The roof photo came out with roof painting: the gallery should only show
+// work that is still on offer. assets/roofpainting.png is left in the repo
+// but nothing imports it, so Vite no longer ships it (it was 3.4 MB, most of
+// the page weight). Delete the file too if you are sure you want it gone.
+const IMAGES = [exteriorImg, interiorImg, commercialExtImg, commercialIntImg];
 
 export default function Gallery() {
   const copy = t().gallery;

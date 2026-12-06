@@ -64,7 +64,8 @@ export interface GalleryCopy {
   label: string;
   title: string;
   subtitle: string;
-  projects: [string, string, string, string, string];
+  /** One label per image in components/Gallery.tsx, same order. */
+  projects: string[];
 }
 
 export interface TestimonialsCopy {
@@ -150,7 +151,8 @@ export interface RequestCopy {
     message: string;
     messagePlaceholder: string;
   };
-  services: [string, string, string, string, string, string];
+  /** The quote form's service options; mirrors services.items minus wording. */
+  services: string[];
   property: [string, string, string, string, string];
   timing: [string, string, string, string];
   submit: string;

@@ -68,6 +68,18 @@
   color: white;
 }
 
+/* The grid is three columns by two rows, with the first photo spanning both
+   rows. That balanced exactly when there were five photos; with the roof
+   shot gone there are four, which left a hole in the bottom right. When the
+   fourth photo is also the last one, it stretches across the two remaining
+   columns and the block closes up again. Scoped with :nth-child(4):last-child
+   so adding a fifth photo later restores the original layout by itself. */
+@media (min-width: 769px) {
+  .gallery__item:nth-child(4):last-child {
+    grid-column: span 2;
+  }
+}
+
 @media (max-width: 768px) {
   .gallery__grid {
     grid-template-columns: repeat(2, 1fr);

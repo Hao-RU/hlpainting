@@ -42,10 +42,16 @@ export const EN: Copy = {
     quoteLink: 'Get a Quote',
     items: [
       {
-        title: 'Residential Painting',
+        title: 'Interior Painting',
         description:
-          'Flawless interiors and weather-tough exteriors for houses and units. Crisp lines, smooth finishes, and spotless clean-up every time.',
-        features: ['Interior & Exterior', 'Colour Consultation', 'Surface Preparation'],
+          'Walls, ceilings, doors and trims through houses, townhouses and units. Crisp lines, smooth finishes, furniture and floors protected, and a spotless clean-up every time.',
+        features: ['Walls & Ceilings', 'Doors, Trims & Skirting', 'Colour Consultation'],
+      },
+      {
+        title: 'Exterior Painting',
+        description:
+          'Weather-tough finishes for rendered, brick and weatherboard homes. Washing, repairs and the right preparation first, so the coat lasts through Sydney summers and wet winters.',
+        features: ['Render, Brick & Weatherboard', 'Eaves, Fascia & Gutters', 'Wash & Surface Preparation'],
       },
       {
         title: 'Commercial Painting',
@@ -58,18 +64,6 @@ export const EN: Copy = {
         description:
           'Coordinated works across common areas and facades. We handle resident notices, staged access, and council compliance.',
         features: ['Common Areas', 'Facade Restoration', 'Staged Scheduling'],
-      },
-      {
-        title: 'Roof Painting',
-        description:
-          "Complete wash, repair, and protective coating for tiled or metal roofs. Extend your roof's life and boost street appeal.",
-        features: ['Tile & Metal Roofs', 'Pressure Washing', 'Protective Coatings'],
-      },
-      {
-        title: 'Garage Painting',
-        description:
-          'Brighten and protect your garage with durable wall, door, and trim finishes designed to withstand daily wear.',
-        features: ['Walls & Trims', 'Door Finishes', 'Durable Coatings'],
       },
       {
         title: 'Not Sure What You Need?',
@@ -112,13 +106,7 @@ export const EN: Copy = {
     label: 'Our Work',
     title: 'Recent Projects',
     subtitle: 'Every project reflects our commitment to quality, precision, and lasting beauty.',
-    projects: [
-      'Residential Exterior',
-      'Residential Interior',
-      'Commercial Exterior',
-      'Commercial Interior',
-      'Roof Painting',
-    ],
+    projects: ['Residential Exterior', 'Residential Interior', 'Commercial Exterior', 'Commercial Interior'],
   },
 
   testimonials: {
@@ -177,10 +165,6 @@ export const EN: Copy = {
       {
         q: 'How do you handle strata repainting projects?',
         a: 'We coordinate everything — from posting resident notices and obtaining body corporate approvals to staging levels, protecting common areas, and ensuring safe access throughout the project.',
-      },
-      {
-        q: 'What types of roofs can you paint?',
-        a: 'We paint both tiled and metal roofs. Every roof job includes high-pressure washing, minor repairs, priming, and applying premium protective coatings designed to withstand Australian conditions.',
       },
       {
         q: 'How clean is the site during and after work?',
@@ -244,11 +228,10 @@ export const EN: Copy = {
         'Rooms or areas, inside or out, ceilings, doors and trims, any repairs, colours you have in mind...',
     },
     services: [
-      'Residential Painting',
+      'Interior Painting',
+      'Exterior Painting',
       'Commercial Painting',
       'Strata Unit Painting',
-      'Roof Painting',
-      'Garage Painting',
       'Not sure yet',
     ],
     property: ['House', 'Townhouse', 'Apartment or unit', 'Commercial', 'Strata building'],
