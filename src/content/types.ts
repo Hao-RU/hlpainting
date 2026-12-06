@@ -215,8 +215,19 @@ export interface MetaCopy {
   businessDescription: string;
 }
 
+/** The WeChat block. Only shown on the Chinese pages, but both languages
+ *  carry the strings so it can be turned on for English without a rewrite. */
+export interface WeChatCopy {
+  heading: string;
+  body: string;
+  /** Tells a phone reader to press and hold, since you cannot scan your own screen. */
+  hint: string;
+  alt: string;
+}
+
 export interface Copy {
   nav: NavCopy;
+  wechat: WeChatCopy;
   splash: SplashCopy;
   hero: HeroCopy;
   services: ServicesCopy;

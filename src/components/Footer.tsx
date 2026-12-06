@@ -1,5 +1,6 @@
 import { Phone, Mail, Clock, MapPin } from 'lucide-react';
 import './Footer.css';
+import WeChat from './WeChat';
 import { QUOTE_PAGE, goToSection } from '../lib/site';
 import { AREAS_PAGE, suburbBySlug, suburbIn, suburbPath } from '../lib/suburbs';
 import { currentLang, href, t } from '../lib/i18n';
@@ -53,6 +54,8 @@ export default function Footer() {
                 <span>{copy.footer.location}</span>
               </div>
             </div>
+            {/* Renders only on the Chinese pages. */}
+            <WeChat compact />
           </div>
 
           <div className="footer__links-col">
