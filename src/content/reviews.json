@@ -1,26 +1,63 @@
 {
-  "_comment": "Google reviews shown on the site. On Netlify this file is rewritten at build time by scripts/fetch-reviews.mjs when GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID are set; what is committed here is the fallback used otherwise. Review text is reproduced exactly as the customer wrote it — never edit, shorten or translate it.",
+  "_comment": "Google reviews shown on the site. Edited by hand: add a new review at the top with its date in publishedAt (YYYY-MM-DD is enough) and the page works out '5 days ago' / '8 months ago' itself, in both languages. Review text is reproduced exactly as the customer wrote it — never edit, shorten, correct or translate it, including slips of grammar. If GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID are ever set in Netlify, scripts/fetch-reviews.mjs overwrites this file at build time instead. NOTE: the three April dates are derived, not confirmed — those reviews were committed on 2026-04-23 labelled '1 week ago' and '2 weeks ago', so they are accurate to within a few days, which is all that 'about 8 months ago' needs. Correct them if you have the real dates.",
   "source": "manual",
   "placeId": null,
   "fetchedAt": null,
   "rating": null,
   "ratingCount": null,
+  "googleMapsUri": null,
   "reviews": [
+    {
+      "author": "Lucas Fletcher",
+      "rating": 5,
+      "text": "Hao did a fantastic paint job on our apartment! After recently moving out, we needed the whole place refreshed quickly, and he really delivered. Hao got everything done on a tight turnaround without cutting a single corner, the prep work, clean lines, and overall finish are top-notch. He was reliable, easy to communicate with, and left the place spotless. If you're looking for fast, high-quality painter who take pride in their work, I can't recommend them highly enough!",
+      "languageCode": "en",
+      "publishedAt": "2026-12-01",
+      "profileUrl": null,
+      "photoUrl": null
+    },
+    {
+      "author": "Jacky Janis",
+      "rating": 5,
+      "text": "We had Hao and his team repainting our house last week. The guys showed up on time and finished the job on schedule as well. Top quality job, and good communication all the way through. Wife and I can't be happier with their painting job. Amazing guys.",
+      "languageCode": "en",
+      "publishedAt": "2026-11-29",
+      "profileUrl": null,
+      "photoUrl": null
+    },
+    {
+      "author": "wency huang",
+      "rating": 5,
+      "text": "I’m very happy with Hao’s work and would highly recommend him!\n\nUnfortunately, the previous painter arranged by my builder did not remove the wall hooks before painting, leaving visible marks on the wall, and no touch-ups were done afterwards.\n\nI then contacted Hao to fix the issue, and he did an excellent job. He was reasonably priced, very thorough, and paid great attention to detail. The finish was clean and neat, and the wall looks so much better now.\n\nHao was also very easy to communicate with, professional, and reliable throughout the process.\n\nIt’s hard to find someone who genuinely takes pride in their work. I’m really pleased with the result and would definitely use Hao again. Highly recommended!",
+      "languageCode": "en",
+      "publishedAt": "2026-11-06",
+      "profileUrl": null,
+      "photoUrl": null
+    },
+    {
+      "author": "Amir Malik",
+      "rating": 5,
+      "text": "Called Hao to paint my apartment’s roof and walls. Perfectly painted with extra care and prep work to make sure results came out great.\nVery good customer service, did not feel uncomfortable having him around at all, felt almost like having an old friend come hang out and do the work for me.\n10/10 will recommend.",
+      "languageCode": "en",
+      "publishedAt": "2026-05-06",
+      "profileUrl": null,
+      "photoUrl": null
+    },
     {
       "author": "Christopher Allen",
       "rating": 5,
       "text": "Needed my Office touched up. Had Hao and his team come in. When it was done, it looked Fantastic. Looks fresh and clean.",
       "languageCode": "en",
-      "publishedAt": null,
+      "publishedAt": "2026-04-16",
       "profileUrl": null,
       "photoUrl": null
     },
     {
       "author": "Kelvin Dong",
       "rating": 5,
-      "text": "The office was being renovated and we had Hao come out to paint the new walls and the ceiling, he also helped patch and fix up all the old walls. Overall excellent communication, professional service and a great job from start to finish. Quick, no drama, clean, efficient would highly recommend Hao and his team.",
+      "text": "The office was being renovated and we had Hao come out to paint the new walls and the ceiling, he also helped patch and fix up all the old walls.\n\nOverall excellent communication, professional service and a great job from start to finish. Quick, no drama, clean, efficient would highly recommend Hao and his team.",
       "languageCode": "en",
-      "publishedAt": null,
+      "publishedAt": "2026-04-09",
       "profileUrl": null,
       "photoUrl": null
     },
@@ -29,7 +66,7 @@
       "rating": 5,
       "text": "Good Quality Work, very professional and punctual would recommend 🙏🏻",
       "languageCode": "en",
-      "publishedAt": null,
+      "publishedAt": "2026-04-09",
       "profileUrl": null,
       "photoUrl": null
     }

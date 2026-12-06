@@ -9,6 +9,10 @@
 
 .testimonials__scroll {
   display: flex;
+  /* Each card takes its own height instead of stretching to match the
+     tallest. Reviews vary a lot in length — one runs five paragraphs — and
+     stretching left the short ones as mostly empty boxes. */
+  align-items: flex-start;
   gap: 1.25rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -159,4 +163,11 @@
 
 .testimonials__all a:hover {
   text-decoration: underline;
+}
+
+/* Reviews come through with the line breaks the customer typed. Without this
+   they collapse into one block of text, which turns a five-paragraph review
+   into a wall. The text itself is never altered, so the breaks are part of it. */
+.testimonial-card__text {
+  white-space: pre-line;
 }
