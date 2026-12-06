@@ -13,6 +13,13 @@ export const EN: Copy = {
     switchLanguage: '切换到中文 · Switch to Chinese',
   },
 
+  wechat: {
+    heading: 'Add us on WeChat',
+    body: 'Scan to add Hao on WeChat. Send a few photos, or just ask a question — no obligation.',
+    hint: 'On a phone, press and hold the code to save it, then open WeChat, tap Scan and choose it from your album.',
+    alt: 'Polaris Painting WeChat QR code',
+  },
+
   splash: {
     slogan: 'Guided by precision.',
     cta: 'Get Your Free Quote',

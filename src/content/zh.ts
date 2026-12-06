@@ -43,6 +43,13 @@ export const ZH: Copy = {
     switchLanguage: 'Switch to English · 切换到英文',
   },
 
+  wechat: {
+    heading: '加微信聊',
+    body: '扫码加我微信，发几张照片过来，先聊聊也行，不用急着定。',
+    hint: '手机上长按二维码保存，再打开微信「扫一扫」，右上角选相册识别。',
+    alt: 'Polaris Painting 微信二维码',
+  },
+
   splash: {
     slogan: '以精准为指引。',
     cta: '获取免费报价',

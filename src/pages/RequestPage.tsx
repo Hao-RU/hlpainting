@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle, Send, Phone, Clock, ShieldCheck, Palette } from 'lucide-react';
 import { THANKS_PAGE, isThanksPage, sendRequest, tidyOldPath, track } from '../lib/site';
-import { href, t } from '../lib/i18n';
+import { currentLang, href, t } from '../lib/i18n';
+import WeChat from '../components/WeChat';
 import '../components/QuoteForm.css';
 import './RequestPage.css';
 
@@ -181,6 +182,14 @@ export default function RequestPage() {
             <p>{copy.callHeading}</p>
             <a href="tel:0403764216"><Phone size={18} /> 0403 764 216</a>
           </div>
+          {/* Chinese pages only, where WeChat is usually how someone would
+              rather get in touch. Guarded here as well as inside WeChat so
+              the card itself does not render as an empty box in English. */}
+          {currentLang() === 'zh' && (
+            <div className="request__card">
+              <WeChat />
+            </div>
+          )}
         </aside>
       </div>
     </main>
